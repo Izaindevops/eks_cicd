@@ -1,0 +1,14 @@
+- name: Set up kubectl
+  uses: azure/setup-kubectl@v3
+  with:
+    version: 'v1.29.0'
+
+- name: Configure Kubeconfig
+  run: |
+    mkdir -p ~/.kube
+    echo "${{ secrets.KUBECONFIG_CONTENT }}" > ~/.kube/config
+
+- name: Deploy to Kubernetes
+  run: |
+    kubectl apply -f k8s/service.yaml
+    kubectl apply -f k8s/rollout-bluegreen.yml

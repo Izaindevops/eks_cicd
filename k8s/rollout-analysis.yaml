@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: success-rate-check
+spec:
+  metrics:
+  - name: success-rate
+    interval: 30s
+    successCondition: result >= 0.95
+    failureLimit: 1
+    provider:
+      web:
+        url: http://myapp-preview  # Use the preview service name
+        timeoutSeconds: 5
+        jsonPath: "{$.status}"

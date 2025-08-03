@@ -1,0 +1,7 @@
+resources:
+  - rollout-bluegreen.yml
+  - nginx.yml
+  - nginx-configmap.yml
+  - service.yaml
+  - ingress.yaml
+  - rollout-analysis.yaml
